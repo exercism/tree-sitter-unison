@@ -839,6 +839,19 @@ static Result newline_indent(uint32_t indent, State *state) {
       SHORT_SCANNER;
     }
   }
+  // UCM accepts an `else` at the same column as the body of its `then`:
+  //
+  //   if c then
+  //   a
+  //   else
+  //   b
+  //
+  // `else` can't start a statement, so it ends the `then` block. No other scanner rule
+  // looks at a line that starts with `e`, so failing after reading a different word is safe.
+  if (PEEK == 'e' && SYM(END) && same_indent(indent, state)) {
+    if (token("else", state)) return layout_end("newline_else", state);
+    return newline_semicolon(indent, state).finished ? finish(SEMICOLON, "newline_semicolon") : res_fail;
+  }
   return newline_semicolon(indent, state);
 }
 

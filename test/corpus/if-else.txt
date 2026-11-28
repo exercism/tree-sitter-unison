@@ -69,3 +69,36 @@ mySimpleTerm = if elem 5 myList
           (else_block
             (block_term
               (literal_text))))))))
+
+===
+[Conditional] then and else bodies at the same column as the if
+===
+f x =
+  y = x
+  if y then
+  1
+  else
+  2
+---
+
+(unison
+  (term_declaration
+    (term_definition
+      (regular_identifier)
+      (regular_identifier)
+      (term_declaration
+        (term_definition
+          (regular_identifier)
+          (block_term
+            (regular_identifier))))
+      (block_term
+        (exp_if
+          (if_block
+            (block_term
+              (regular_identifier)))
+          (then_block
+            (block_term
+              (nat)))
+          (else_block
+            (block_term
+              (nat))))))))
