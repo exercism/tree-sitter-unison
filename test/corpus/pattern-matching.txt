@@ -453,3 +453,65 @@
             (tuple_or_parenthesized
               (regular_identifier)
               (regular_identifier))))))))
+
+===
+[Patterns] guards indented further than the first guard
+===
+f = cases
+  d | d < 1 -> 10
+                | otherwise -> 0
+---
+
+(unison
+  (term_declaration
+    (term_definition
+      (regular_identifier)
+      (block_term
+        (match_expression_lambda
+          (pattern_case
+            (pattern
+              (var_or_nullary_ctor
+                (regular_identifier)))
+            (guarded_block
+              (guard
+                (regular_identifier)
+                (operator)
+                (nat))
+              (block_term
+                (nat)))
+            (guarded_block
+              (guard)
+              (block_term
+                (nat)))))))))
+
+===
+[Patterns] comment between guards, indented less than the guards
+===
+f = cases
+  d | d < 1 -> 10
+  -- otherwise
+    | otherwise -> 0
+---
+
+(unison
+  (term_declaration
+    (term_definition
+      (regular_identifier)
+      (block_term
+        (match_expression_lambda
+          (pattern_case
+            (pattern
+              (var_or_nullary_ctor
+                (regular_identifier)))
+            (guarded_block
+              (guard
+                (regular_identifier)
+                (operator)
+                (nat))
+              (block_term
+                (nat))
+              (comment))
+            (guarded_block
+              (guard)
+              (block_term
+                (nat)))))))))

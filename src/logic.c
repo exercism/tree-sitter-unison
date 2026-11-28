@@ -721,7 +721,7 @@ static Result layout_start(uint32_t column, State *state) {
         if (PEEK == '|') {
             LOG(VERBOSE, "[layout_start] found GUARD_LAYOUT_START; about to push col = %u\n", column);
             MARK("guard_layout_start", state);
-            push(COL, state);
+            push(COL | GUARD_LAYOUT_FLAG, state);
             return finish(GUARD_LAYOUT_START, "layout_start");
         }
     }
@@ -807,11 +807,13 @@ static Result newline_indent(uint32_t indent, State *state) {
   // In Unison, || and && cannot begin a statement or block; they are infix operator
   // continuations of expressions. Do not emit dedent or newline_semicolon on lines
   // starting with || or &&.
+  bool guard = false;
   if (PEEK == '|') {
     S_ADVANCE;
     if (PEEK == '|') {
       return res_cont;
     }
+    guard = isws(PEEK); // `|>` and other operators that start with `|` are not guards
   } else if (PEEK == '&') {
     S_ADVANCE;
     if (PEEK == '&') {
@@ -822,6 +824,21 @@ static Result newline_indent(uint32_t indent, State *state) {
   SHORT_SCANNER;
   res = close_layout_in_list(state);
   SHORT_SCANNER;
+  // UCM accepts a guard that is indented further than the first guard of its case:
+  //
+  //   cases
+  //     d | d < 1 -> 10
+  //               | otherwise -> 0
+  //
+  // A guard can't continue an expression, so a guard line also ends the case body before it.
+  if (guard && indent_exists(state) && indent > back_indent(state)) {
+    if (in_guard_layout(state)) {
+      if (SYM(SEMICOLON)) return finish(SEMICOLON, "guard_semicolon");
+    } else {
+      res = layout_end("guard_end", state);
+      SHORT_SCANNER;
+    }
+  }
   return newline_semicolon(indent, state);
 }
 
@@ -873,6 +890,20 @@ static Result newline(uint32_t indent, State *state) {
   LOG(INFO, "->newline(%u)\n", indent);
   Result res = eof(state);
   SHORT_SCANNER;
+  // A line comment says nothing about layout, so take it before looking at its indent.
+  // Otherwise a comment that is indented less than the block around it would end the block.
+  if (PEEK == '-') {
+    S_ADVANCE;
+    if (PEEK == '-') {
+      S_ADVANCE;
+      if (PEEK != '-') return inline_comment(state);
+      if (SYM(FOLD)) {
+        while (!is_eof(state)) S_ADVANCE;
+        MARK("newline fold", state);
+        return finish(FOLD, "fold");
+      }
+    }
+  }
   if(SYM(START) || SYM(GUARD_LAYOUT_START)) {
     Result res = layout_start(indent, state);
     SHORT_SCANNER;

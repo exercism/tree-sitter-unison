@@ -8,7 +8,7 @@ static Result finish_if_valid(const Sym s, char *restrict desc, State *state) {
   return SYM(s) ? finish(s, desc) : res_cont;
 }
 
-static void push(uint16_t ind, State *state) {
+static void push(uint32_t ind, State *state) {
   LOG(VERBOSE, "push: %d\n", ind);
   VEC_PUSH(state->indents, ind);
 }
