@@ -38,7 +38,7 @@ module.exports = {
   literal_list: $ =>
     seq(
       '[',
-      sep(',', $._term),
+      optional(seq(sep1(',', $._term), optional(','))),
       ']',
     ),
   _keyword_block: $ =>

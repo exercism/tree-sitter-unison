@@ -99,7 +99,7 @@ module.exports = {
     choice(
       seq(
         '[',
-        sep(',', $._pattern_root),
+        optional(seq(sep1(',', $._pattern_root), optional(','))),
         ']',
       ),
     ),

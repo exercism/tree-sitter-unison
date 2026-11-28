@@ -33,8 +33,9 @@ module.exports = grammar({
         alias($.documented_binding, $.term_declaration),
         alias($.binding, $.term_declaration),
         $.fold,
-        $.documented_use_clause,
-        $.use_clause,
+        seq($.documented_use_clause, optional($._layout_semicolon)),
+        // The semicolon stops a top-level `use` from taking the names on the following lines.
+        seq($.use_clause, optional($._layout_semicolon)),
         alias($.effect_declaration, $.ability_declaration),
       ),
     namespace_pragma: ($) =>

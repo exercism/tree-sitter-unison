@@ -136,6 +136,24 @@ x = [1, 2, 3]
           (nat))))))
 
 ===
+[Literal] list literal with trailing comma
+===
+x = [
+  1,
+  2,
+]
+---
+
+(unison
+  (term_declaration
+    (term_definition
+      (regular_identifier)
+      (block_term
+        (literal_list
+          (nat)
+          (nat))))))
+
+===
 [Literal] function
 ===
 y = x -> x + 2

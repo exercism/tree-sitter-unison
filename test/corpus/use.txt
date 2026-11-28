@@ -245,3 +245,47 @@ atEnd = let
             (operator))
           (block_term
             (regular_identifier)))))))
+
+===
+[use] top-level use clause followed by a definition
+===
+use List +: size
+
+f : Nat
+f = 1
+---
+
+(unison
+  (use_clause
+    (namespace
+      (regular_identifier))
+    (operator)
+    (regular_identifier))
+  (term_declaration
+    (type_signature
+      (regular_identifier)
+      (term_type
+        (regular_identifier)))
+    (term_definition
+      (regular_identifier)
+      (block_term
+        (nat)))))
+
+===
+[use] absolute namespace with one segment
+===
+use .base
+
+x = 1
+---
+
+(unison
+  (use_clause
+    (namespace
+      (path)
+      (regular_identifier)))
+  (term_declaration
+    (term_definition
+      (regular_identifier)
+      (block_term
+        (nat)))))

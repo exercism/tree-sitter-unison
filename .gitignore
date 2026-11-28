@@ -16,3 +16,4 @@ CHANGELOG.md
 !/grammar/**/*.js
 !/test/corpus/**/*.txt
 !/src/**/*
+.tslib/

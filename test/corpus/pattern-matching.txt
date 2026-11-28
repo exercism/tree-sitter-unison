@@ -355,6 +355,26 @@
             (nat)))))))
 
 ===
+[Patterns] list pattern with trailing comma
+===
+> cases [1, 2,] -> 1
+---
+
+(unison
+  (watch_expression
+    (block_term
+      (match_expression_lambda
+        (pattern_case
+          (pattern
+            (literal_list_pattern
+              (pattern
+                (nat))
+              (pattern
+                (nat))))
+          (block_term
+            (nat)))))))
+
+===
 [Patterns] snoc pattern
 ===
 > cases _ :+ 3 -> 3
