@@ -2849,6 +2849,10 @@
         {
           "type": "type_signature",
           "named": true
+        },
+        {
+          "type": "use_clause",
+          "named": true
         }
       ]
     }

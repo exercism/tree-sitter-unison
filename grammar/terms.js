@@ -29,7 +29,11 @@ module.exports = {
   documented_binding: $ => seq($.doc_block, $._layout_semicolon, $._binding),
   _binding: $ =>
     seq(
-      optional($.type_signature),
+      optional(seq(
+        $.type_signature,
+        // UCM accepts `use` lines between a signature and its definition.
+        repeat(seq($.use_clause, $._layout_semicolon)),
+      )),
       alias($.term_definition2, $.term_definition),
     ),
   as_pattern: $ => seq(

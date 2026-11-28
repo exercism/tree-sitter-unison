@@ -289,3 +289,27 @@ x = 1
       (regular_identifier)
       (block_term
         (nat)))))
+
+===
+[use] use clause between a type signature and its definition
+===
+f : Nat -> Nat
+use Nat
+f x = x
+---
+
+(unison
+  (term_declaration
+    (type_signature
+      (regular_identifier)
+      (term_type
+        (regular_identifier)
+        (regular_identifier)))
+    (use_clause
+      (namespace
+        (regular_identifier)))
+    (term_definition
+      (regular_identifier)
+      (regular_identifier)
+      (block_term
+        (regular_identifier)))))
