@@ -116,3 +116,24 @@ x =
             (regular_identifier)
             (regular_identifier)
             (regular_identifier)))))))
+
+===
+[Blocks] block indented with tabs
+===
+f x =
+	y = x
+	y
+---
+
+(unison
+  (term_declaration
+    (term_definition
+      (regular_identifier)
+      (regular_identifier)
+      (term_declaration
+        (term_definition
+          (regular_identifier)
+          (block_term
+            (regular_identifier))))
+      (block_term
+        (regular_identifier)))))

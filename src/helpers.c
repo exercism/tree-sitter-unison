@@ -43,8 +43,10 @@ static uint32_t count_indent(State *state) {
                 indent++;
                 break;
             case '\t':
+                // Count a tab as one column, as the lexer's get_column does, so that the indents
+                // compared here match the columns pushed when a layout starts.
                 state->lexer->advance(state->lexer, true);
-                indent += 8;
+                indent++;
                 break;
             default:
                 return indent;
