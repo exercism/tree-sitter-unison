@@ -76,6 +76,15 @@
           "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
+            "name": "documented_type_declaration"
+          },
+          "named": true,
+          "value": "type_declaration"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
             "name": "documented_binding"
           },
           "named": true,
@@ -141,6 +150,15 @@
           "content": {
             "type": "SYMBOL",
             "name": "effect_declaration"
+          },
+          "named": true,
+          "value": "ability_declaration"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "documented_effect_declaration"
           },
           "named": true,
           "value": "ability_declaration"
@@ -2461,6 +2479,27 @@
       ]
     },
     "type_declaration": {
+      "type": "SYMBOL",
+      "name": "_type_declaration"
+    },
+    "documented_type_declaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "doc_block"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_layout_semicolon"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_type_declaration"
+        }
+      ]
+    },
+    "_type_declaration": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
@@ -3300,6 +3339,27 @@
       ]
     },
     "effect_declaration": {
+      "type": "SYMBOL",
+      "name": "_effect_declaration"
+    },
+    "documented_effect_declaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "doc_block"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_layout_semicolon"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_effect_declaration"
+        }
+      ]
+    },
+    "_effect_declaration": {
       "type": "SEQ",
       "members": [
         {

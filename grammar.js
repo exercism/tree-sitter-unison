@@ -30,6 +30,7 @@ module.exports = grammar({
         $.watch_expression,
         $.test_watch_expression,
         $.type_declaration,
+        alias($.documented_type_declaration, $.type_declaration),
         alias($.documented_binding, $.term_declaration),
         alias($.binding, $.term_declaration),
         $.fold,
@@ -37,6 +38,7 @@ module.exports = grammar({
         // The semicolon stops a top-level `use` from taking the names on the following lines.
         seq($.use_clause, optional($._layout_semicolon)),
         alias($.effect_declaration, $.ability_declaration),
+        alias($.documented_effect_declaration, $.ability_declaration),
       ),
     namespace_pragma: ($) =>
       prec.right(

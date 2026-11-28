@@ -86,6 +86,8 @@ module.exports = {
    * unique ability Throw a where
    *   throw: e ->{ Throw e } a
    */
-  effect_declaration: $ =>
+  effect_declaration: $ => $._effect_declaration,
+  documented_effect_declaration: $ => seq($.doc_block, $._layout_semicolon, $._effect_declaration),
+  _effect_declaration: $ =>
     seq(choice('structural', optional('unique')), 'ability', $._ebody),
 }

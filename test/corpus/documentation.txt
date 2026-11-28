@@ -50,3 +50,38 @@ use base List
       (namespace
         (regular_identifier))
       (regular_identifier))))
+
+===
+[Docs] top-level doc above a type declaration
+===
+{{ The error a game can raise }}
+unique type bowling.Error = Error Text
+---
+
+(unison
+  (type_declaration
+    (doc_block)
+    (type_constructor
+      (type_name
+        (path)
+        (regular_identifier)))
+    (regular_identifier)
+    (regular_identifier)))
+
+===
+[Docs] top-level doc above an ability declaration
+===
+{{ A store }}
+unique ability Store a where
+  get : a
+---
+
+(unison
+  (ability_declaration
+    (doc_block)
+    (ability_name
+      (regular_identifier))
+    (type_argument)
+    (constructor
+      (constructor_name)
+      (regular_identifier))))

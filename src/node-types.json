@@ -16,6 +16,10 @@
           "named": true
         },
         {
+          "type": "doc_block",
+          "named": true
+        },
+        {
           "type": "type_argument",
           "named": true
         }
@@ -3286,6 +3290,10 @@
         },
         {
           "type": "delayed",
+          "named": true
+        },
+        {
+          "type": "doc_block",
           "named": true
         },
         {

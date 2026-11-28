@@ -5,7 +5,9 @@ const {
 const regex = require('./regex')
 
 module.exports = {
-  type_declaration: $ => prec.right(seq(
+  type_declaration: $ => $._type_declaration,
+  documented_type_declaration: $ => seq($.doc_block, $._layout_semicolon, $._type_declaration),
+  _type_declaration: $ => prec.right(seq(
     $._type_lhs,
     choice(
       seq('=', optional($._type_rhs)),
