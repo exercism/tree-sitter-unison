@@ -1,0 +1,20 @@
+
+===
+[Type signature] value with an effect
+===
+eachHouse : {Each} House
+eachHouse = House
+---
+
+(unison
+  (term_declaration
+    (type_signature
+      (regular_identifier)
+      (term_type
+        (effect
+          (regular_identifier))
+        (regular_identifier)))
+    (term_definition
+      (regular_identifier)
+      (block_term
+        (regular_identifier)))))

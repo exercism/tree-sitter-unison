@@ -2522,7 +2522,7 @@
           "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
-            "name": "_value_type"
+            "name": "_computation_type"
           },
           "named": true,
           "value": "term_type"

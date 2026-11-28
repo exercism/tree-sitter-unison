@@ -28,7 +28,7 @@ module.exports = {
     seq(
       field('term_name', $._prefix_definition_name),
       ':',
-      alias($._value_type, $.term_type),
+      alias($._computation_type, $.term_type),
       $._layout_semicolon,
     ),
 }
