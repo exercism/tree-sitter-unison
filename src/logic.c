@@ -824,6 +824,12 @@ static Result newline_indent(uint32_t indent, State *state) {
   SHORT_SCANNER;
   res = close_layout_in_list(state);
   SHORT_SCANNER;
+  // A `)` on its own line closes the blocks opened inside the parentheses, even at the
+  // column of the block, as in `List.map (row -> let ... \n    ) matrix`.
+  if (PEEK == ')' && same_indent(indent, state)) {
+    res = layout_end("newline_paren", state);
+    SHORT_SCANNER;
+  }
   // UCM accepts a guard that is indented further than the first guard of its case:
   //
   //   cases

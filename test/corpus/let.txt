@@ -26,3 +26,34 @@ x = let y = 5
             (regular_identifier)
             (operator)
             (regular_identifier)))))))
+
+===
+[let] closing parenthesis on its own line at the column of the let body
+===
+f m =
+  List.map (row -> let
+    s = 1
+    s
+    ) m
+---
+
+(unison
+  (term_declaration
+    (term_definition
+      (regular_identifier)
+      (regular_identifier)
+      (block_term
+        (path)
+        (regular_identifier)
+        (tuple_or_parenthesized
+          (literal_function
+            (regular_identifier)
+            (exp_let
+              (term_declaration
+                (term_definition
+                  (regular_identifier)
+                  (block_term
+                    (nat))))
+              (block_term
+                (regular_identifier)))))
+        (regular_identifier)))))
