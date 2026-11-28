@@ -27,8 +27,9 @@ module.exports = grammar({
     ...reserved,
     _top_item: ($) =>
       choice(
-        $.watch_expression,
-        $.test_watch_expression,
+        // The semicolon ends a watch expression at the end of its line, when the next line starts at column 0.
+        seq($.watch_expression, optional($._layout_semicolon)),
+        seq($.test_watch_expression, optional($._layout_semicolon)),
         $.type_declaration,
         alias($.documented_type_declaration, $.type_declaration),
         alias($.documented_binding, $.term_declaration),

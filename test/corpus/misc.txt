@@ -95,3 +95,30 @@ test.io> 5
       (force
         (regular_identifier)
         (unit)))))
+
+===
+[Misc] watch expression followed by a definition
+===
+> f [1]
+
+f : Int -> Int
+f x = x
+---
+
+(unison
+  (watch_expression
+    (block_term
+      (regular_identifier)
+      (literal_list
+        (nat))))
+  (term_declaration
+    (type_signature
+      (regular_identifier)
+      (term_type
+        (regular_identifier)
+        (regular_identifier)))
+    (term_definition
+      (regular_identifier)
+      (regular_identifier)
+      (block_term
+        (regular_identifier)))))
