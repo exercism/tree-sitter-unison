@@ -1555,3 +1555,20 @@ unique type Point2 = {
       (record_field
         (field_name)
         (regular_identifier)))))
+
+===
+Closing bracket closes an open parenthesis
+===
+x = [f (g y]
+---
+
+(unison
+  (term_declaration
+    (term_definition
+      (regular_identifier)
+      (block_term
+        (literal_list
+          (regular_identifier)
+          (tuple_or_parenthesized
+            (regular_identifier)
+            (regular_identifier)))))))

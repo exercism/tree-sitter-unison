@@ -833,8 +833,17 @@
             ]
           },
           {
-            "type": "STRING",
-            "value": ")"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ")"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_implicit_close_paren"
+              }
+            ]
           }
         ]
       }
@@ -4362,6 +4371,10 @@
     {
       "type": "SYMBOL",
       "name": "literal_text"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_implicit_close_paren"
     },
     {
       "type": "SYMBOL",

@@ -674,6 +674,8 @@ static Result inline_tokens(State *state) {
     case ']': {
       Result res = layout_end("]", state);
       SHORT_SCANNER;
+      // Unison's lexer closes every block opened after the matching `[`, so `[f (g x]` is `[f (g x)]`.
+      if (SYM(IMPLICIT_CLOSE_PAREN)) return finish(IMPLICIT_CLOSE_PAREN, "implicit close paren");
       return res_fail;
     }
     SYMBOLIC_CASES: {

@@ -1,4 +1,4 @@
-const { parenthesized } = require('./util')
+const { sep } = require('./util')
 
 module.exports = {
   unit: $ => '()',
@@ -10,7 +10,15 @@ module.exports = {
   literal_boolean: $ => choice('true', 'false'),
   literal_byte: $ => /0xs[0-9a-fA-F]+/,
   literal_hex: $ => /0x[0-9a-fA-F]+/,
-  tuple_or_parenthesized: $ => prec.dynamic(3, parenthesized($, $._term)),
+  tuple_or_parenthesized: $ =>
+    prec.dynamic(
+      3,
+      seq(
+        '(',
+        sep(seq(optional($._comma_layout_end), ','), $._term),
+        choice(')', $._implicit_close_paren),
+      ),
+    ),
   literal_termlink: $ => seq('termLink', $._hash_qualified),
   literal_typelink: $ => seq('typeLink', $._hash_qualified),
 }

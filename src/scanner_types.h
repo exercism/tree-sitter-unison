@@ -28,6 +28,7 @@ typedef enum {
     GUARD_LAYOUT_START,
     DESTRUCTURE_START,
     TEXT_LITERAL,
+    IMPLICIT_CLOSE_PAREN,
     FAIL, // always last in list
 } Sym;
 
@@ -54,6 +55,7 @@ static char *sym_names[] = {
     "guard layout start",
     "destructure start",
     "text literal",
+    "implicit close paren",
     "fail",
 };
 
